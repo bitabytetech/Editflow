@@ -1,0 +1,35 @@
+{
+  "name": "@editflow/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@editflow/audio-engine": "*",
+    "@editflow/editor-core": "*",
+    "@editflow/rendering-engine": "*",
+    "@editflow/shared-types": "*",
+    "@editflow/timeline-engine": "*",
+    "@editflow/ui": "*",
+    "@editflow/video-engine": "*",
+    "@tanstack/react-query": "^5.66.0",
+    "lucide-react": "^0.475.0",
+    "next": "^15.1.7",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.6",
+    "@types/node": "^22.13.1",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "tailwindcss": "^4.0.6",
+    "typescript": "^5.7.3"
+  }
+}
