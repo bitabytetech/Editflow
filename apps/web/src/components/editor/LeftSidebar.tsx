@@ -34,7 +34,6 @@ import {
   srtEntriesToTextClips,
 } from '@editflow/timeline-engine';
 import { Button, PanelHeader } from '@editflow/ui';
-import { api } from '@/lib/api';
 import { processMediaFile } from '@/lib/mediaStorage';
 import { useEditorStore } from '@/store/editorStore';
 
@@ -107,7 +106,7 @@ export const LeftSidebar: React.FC = () => {
   const [uploading, setUploading] = useState(false);
   const [synthLoadingId, setSynthLoadingId] = useState<string | null>(null);
   const [srtInput, setSrtInput] = useState('');
-  const [ttsText, setTtsText] = useState('Welcome to EditFlow! Let us create something amazing.');
+  const [ttsText, setTtsText] = useState('Welcome to BitaByte Studio! Let us create something amazing.');
 
   // Voiceover recorder state
   const recorderRef = useRef<VoiceoverRecorder | null>(null);
@@ -148,16 +147,6 @@ export const LeftSidebar: React.FC = () => {
       for (const file of Array.from(files)) {
         const processed = await processMediaFile(file);
         registerMediaAsset(processed.asset, processed.element, processed.audioBuffer);
-
-        // Background upload to API if online
-        void api.media.upload(file, {
-          name: processed.asset.name,
-          durationSec: processed.asset.durationSec,
-          width: processed.asset.width,
-          height: processed.asset.height,
-          thumbnailUrl: processed.asset.thumbnailUrl,
-          waveformPeaks: processed.asset.waveformPeaks,
-        });
       }
     } finally {
       setUploading(false);
@@ -573,7 +562,7 @@ export const LeftSidebar: React.FC = () => {
                   rows={4}
                   value={srtInput}
                   onChange={(e) => setSrtInput(e.target.value)}
-                  placeholder={'1\n00:00:00,000 --> 00:00:02,500\nHello EditFlow!'}
+                  placeholder={'1\n00:00:00,000 --> 00:00:02,500\nHello BitaByte Studio!'}
                   className="w-full rounded-lg bg-zinc-900 border border-zinc-800 p-2 text-[11px] font-mono text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500"
                 />
                 <div className="flex gap-2">

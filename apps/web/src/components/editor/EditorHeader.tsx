@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -9,11 +9,15 @@ import {
   Download,
   Film,
   Loader2,
+  Lock,
   Redo2,
   Save,
   Undo2,
+  User,
 } from 'lucide-react';
+import type { UserProfile } from '@editflow/shared-types';
 import { Button } from '@editflow/ui';
+import { getAuthToken, getStoredUser, subscribeAuthChange } from '@/lib/api';
 import { useEditorStore } from '@/store/editorStore';
 
 interface EditorHeaderProps {
@@ -30,6 +34,14 @@ export const EditorHeader: React.FC<EditorHeaderProps> = ({ onSave, onOpenExport
   const redo = useEditorStore((s) => s.redo);
   const saveStatus = useEditorStore((s) => s.saveStatus);
 
+  const [user, setUser] = useState<UserProfile | null>(null);
+
+  useEffect(() => {
+    const sync = () => setUser(getAuthToken() ? getStoredUser() : null);
+    sync();
+    return subscribeAuthChange(sync);
+  }, []);
+
   return (
     <header className="h-13 shrink-0 border-b border-zinc-800 bg-zinc-950 px-3 flex items-center justify-between gap-3">
       {/* Left: Back + Brand + Title */}
@@ -42,7 +54,10 @@ export const EditorHeader: React.FC<EditorHeaderProps> = ({ onSave, onOpenExport
           <ArrowLeft className="w-4 h-4" />
         </Link>
 
-        <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shrink-0">
+        <div
+          title="BitaByte Studio"
+          className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shrink-0"
+        >
           <Film className="w-3.5 h-3.5 text-white" />
         </div>
 
@@ -82,9 +97,9 @@ export const EditorHeader: React.FC<EditorHeaderProps> = ({ onSave, onOpenExport
         </button>
       </div>
 
-      {/* Right: Save Status + Save + Export */}
+      {/* Right: Account Status + Save Status + Save + Export */}
       <div className="flex items-center gap-2.5">
-        <div className="hidden sm:flex items-center gap-1.5 text-xs text-zinc-400">
+        <div className="hidden lg:flex items-center gap-1.5 text-xs text-zinc-400">
           {saveStatus === 'saving' && (
             <>
               <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-400" />
@@ -94,7 +109,7 @@ export const EditorHeader: React.FC<EditorHeaderProps> = ({ onSave, onOpenExport
           {saveStatus === 'saved' && (
             <>
               <Check className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Saved</span>
+              <span>Saved in browser</span>
             </>
           )}
           {saveStatus === 'unsaved' && (
@@ -103,10 +118,27 @@ export const EditorHeader: React.FC<EditorHeaderProps> = ({ onSave, onOpenExport
           {saveStatus === 'offline' && (
             <>
               <CloudOff className="w-3.5 h-3.5 text-amber-400" />
-              <span className="text-amber-300">Saved locally</span>
+              <span className="text-amber-300">Saved in browser</span>
             </>
           )}
         </div>
+
+        {user ? (
+          <span
+            title={`Signed in as ${user.email}`}
+            className="hidden sm:inline-flex items-center gap-1.5 text-xs text-zinc-300 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg"
+          >
+            <User className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="max-w-[110px] truncate">{user.name}</span>
+          </span>
+        ) : (
+          <Link
+            href="/auth"
+            className="hidden sm:inline-flex items-center gap-1 text-xs text-zinc-300 hover:text-white bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg transition-colors"
+          >
+            Guest • Sign In
+          </Link>
+        )}
 
         <Button variant="secondary" size="sm" onClick={onSave}>
           <Save className="w-3.5 h-3.5" />
@@ -114,7 +146,7 @@ export const EditorHeader: React.FC<EditorHeaderProps> = ({ onSave, onOpenExport
         </Button>
 
         <Button variant="primary" size="sm" onClick={onOpenExport}>
-          <Download className="w-3.5 h-3.5" />
+          {user ? <Download className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
           <span>Export</span>
         </Button>
       </div>

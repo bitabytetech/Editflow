@@ -56,7 +56,7 @@ export default function LandingPage() {
       icon: Zap,
       title: 'Local-First Reliability',
       description:
-        'Instant IndexedDB media caching and automatic localStorage fallback keep your projects safe even when working completely offline.',
+        'Zero server video uploads — your media stays strictly in your browser (IndexedDB & localStorage). Edit as a guest and sign in only to export.',
       accent: 'text-rose-400 bg-rose-500/10 border-rose-500/20',
     },
   ];
@@ -70,9 +70,9 @@ export default function LandingPage() {
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/25">
               <Film className="w-4 h-4 text-white" />
             </div>
-            <span className="font-bold text-lg tracking-tight">EditFlow</span>
+            <span className="font-bold text-lg tracking-tight">BitaByte Studio</span>
             <span className="hidden sm:inline-flex text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-              Studio
+              BitaByte.in
             </span>
           </Link>
 
@@ -127,7 +127,7 @@ export default function LandingPage() {
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-            EditFlow combines the intuitive workflow of modern social editors with a real
+            BitaByte Studio by BitaByte Technologies combines the intuitive workflow of modern social editors with a real
             multi-track timeline, Web Audio mixer, keyframe animations, and zero-upload client-side
             rendering.
           </p>
@@ -156,7 +156,7 @@ export default function LandingPage() {
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                 <span className="ml-3 text-xs text-zinc-400 font-medium">
-                  Product_Launch_4K.editflow
+                  Product_Launch_4K.mp4
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -190,7 +190,7 @@ export default function LandingPage() {
               <div className="col-span-12 sm:col-span-6 bg-black flex flex-col items-center justify-center relative p-4">
                 <div className="w-full max-w-sm aspect-video rounded-lg bg-gradient-to-br from-slate-900 via-indigo-950/60 to-zinc-900 border border-zinc-800 flex flex-col items-center justify-center shadow-inner">
                   <span className="text-lg sm:text-xl font-extrabold tracking-tight text-white">
-                    INTRODUCING EDITFLOW
+                    BITABYTE STUDIO
                   </span>
                   <span className="text-xs text-sky-400 mt-1">
                     Real-time Canvas2D + WebAudio Engine
@@ -237,7 +237,7 @@ export default function LandingPage() {
                 <span className="w-16 text-[10px] font-mono text-zinc-500">TEXT 1</span>
                 <div className="flex-1 h-6 rounded bg-zinc-900 relative overflow-hidden flex items-center px-8">
                   <div className="h-4 w-1/3 rounded bg-sky-500/70 border border-sky-300/50 text-[10px] px-2 flex items-center text-white truncate">
-                    INTRODUCING EDITFLOW
+                    BITABYTE STUDIO
                   </div>
                 </div>
               </div>
@@ -347,7 +347,7 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="mt-auto border-t border-zinc-800/80 py-8 px-6 text-center text-xs text-zinc-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span>EditFlow Studio — Professional Local-First Video Editing</span>
+          <span>© 2026 BitaByte Technologies (bitabyte.in) — BitaByte Studio</span>
           <div className="flex items-center gap-5">
             <Link href="/dashboard" className="hover:text-zinc-300">
               Dashboard

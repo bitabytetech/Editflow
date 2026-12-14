@@ -12,7 +12,7 @@ import {
   Clock,
   Sparkles,
   LogOut,
-  WifiOff,
+  ShieldCheck,
   X,
   Search,
   User,
@@ -20,7 +20,7 @@ import {
 import type { Project, ProjectTemplate, Resolution, UserProfile } from '@editflow/shared-types';
 import { getBuiltInTemplates } from '@editflow/editor-core';
 import { Button, Badge } from '@editflow/ui';
-import { api, getStoredUser } from '@/lib/api';
+import { api, getAuthToken, getStoredUser, subscribeAuthChange } from '@/lib/api';
 
 const RESOLUTION_PRESETS: Array<{ label: string; resolution: Resolution }> = [
   { label: '1080p HD (16:9)', resolution: { width: 1920, height: 1080, label: '1080p HD' } },
@@ -46,7 +46,12 @@ export default function DashboardPage() {
   const [selectedTemplateId, setSelectedTemplateId] = useState<string>('tpl_blank_1080p');
 
   useEffect(() => {
-    setUser(getStoredUser());
+    const sync = () => setUser(getAuthToken() ? getStoredUser() : null);
+    sync();
+    if (getAuthToken()) {
+      void api.auth.me().then((verified) => setUser(verified));
+    }
+    return subscribeAuthChange(sync);
   }, []);
 
   const projectsQuery = useQuery({
@@ -106,8 +111,7 @@ export default function DashboardPage() {
   const projects: Project[] = (projectsQuery.data?.projects ?? []).filter((p) =>
     p.title.toLowerCase().includes(search.trim().toLowerCase())
   );
-  const isOffline = projectsQuery.data?.offline ?? false;
-
+  
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col">
       {/* Header */}
@@ -118,16 +122,14 @@ export default function DashboardPage() {
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
                 <Film className="w-4 h-4 text-white" />
               </div>
-              <span className="font-bold text-lg tracking-tight">EditFlow</span>
+              <span className="font-bold text-lg tracking-tight">BitaByte Studio</span>
             </Link>
             <span className="text-zinc-700">/</span>
             <span className="text-sm font-medium text-zinc-300">Projects Dashboard</span>
-            {isOffline && (
-              <Badge tone="amber">
-                <WifiOff className="w-3 h-3 mr-1" />
-                Local Mode
-              </Badge>
-            )}
+            <Badge tone="indigo">
+              <ShieldCheck className="w-3 h-3 mr-1" />
+              Browser Storage
+            </Badge>
           </div>
 
           <div className="flex items-center gap-3">
@@ -141,7 +143,7 @@ export default function DashboardPage() {
                 href="/auth"
                 className="text-xs text-zinc-300 hover:text-white bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-lg"
               >
-                Sign In / Guest
+                Sign In to Export
               </Link>
             )}
 
@@ -170,7 +172,7 @@ export default function DashboardPage() {
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-white">Your Projects</h1>
             <p className="text-sm text-zinc-400 mt-1">
-              Create, manage, and resume multi-track video edits.
+              Create and edit projects privately in your browser. Sign in only when ready to export.
             </p>
           </div>
 

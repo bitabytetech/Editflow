@@ -172,7 +172,7 @@ function EditorWorkspaceInner() {
     return (
       <div className="h-screen w-screen bg-[#09090b] flex flex-col items-center justify-center gap-3 text-zinc-400">
         <Loader2 className="w-7 h-7 animate-spin text-indigo-500" />
-        <span className="text-sm">Loading EditFlow Studio...</span>
+        <span className="text-sm">Loading BitaByte Studio...</span>
       </div>
     );
   }

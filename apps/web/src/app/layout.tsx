@@ -10,9 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'EditFlow — Pro Browser Video Editor',
+  title: 'BitaByte Studio — Video Editor by BitaByte Technologies',
   description:
-    'Local-first multi-track video editor with real-time Canvas2D compositing, Web Audio mixing, keyframe animation, and client-side MP4/WebM export.',
+    'BitaByte Studio by BitaByte Technologies: privacy-first browser multi-track video editor with Canvas2D compositing, Web Audio mixing, keyframe animation, and zero-upload client-side MP4/WebM export.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

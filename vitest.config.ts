@@ -15,6 +15,7 @@ export default defineConfig({
       '@editflow/audio-engine': path.resolve(__dirname, 'packages/audio-engine/src/index.ts'),
       '@editflow/rendering-engine': path.resolve(__dirname, 'packages/rendering-engine/src/index.ts'),
       '@editflow/ui': path.resolve(__dirname, 'packages/ui/src/index.tsx'),
+      '@': path.resolve(__dirname, 'apps/web/src'),
     },
   },
   test: {
