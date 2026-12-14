@@ -193,11 +193,11 @@ export const PreviewCanvas: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 min-w-0 flex flex-col bg-[#09090b] select-none">
+    <div className="flex-1 min-w-0 flex flex-col bg-[#050C1B] select-none">
       {/* Canvas Stage */}
       <div className="flex-1 min-h-0 p-4 flex items-center justify-center overflow-auto relative">
         <div
-          className="relative shadow-2xl shadow-black/80 border border-zinc-800/90 rounded-lg overflow-hidden bg-black flex items-center justify-center"
+          className="relative shadow-2xl shadow-black/80 border border-[#162B52]/90 rounded-lg overflow-hidden bg-black flex items-center justify-center"
           style={
             zoomMode === 'fit'
               ? {
@@ -223,10 +223,10 @@ export const PreviewCanvas: React.FC = () => {
       </div>
 
       {/* Transport Bar */}
-      <div className="h-12 shrink-0 border-t border-zinc-800 bg-zinc-950/90 px-4 flex items-center justify-between gap-4">
+      <div className="h-12 shrink-0 border-t border-[#162B52] bg-[#050C1B]/90 px-4 flex items-center justify-between gap-4">
         {/* Timecode */}
         <div className="flex items-center gap-2 font-mono text-xs min-w-[165px]">
-          <span className="text-indigo-400 font-semibold">{formatTimecode(playheadSec, fps)}</span>
+          <span className="text-[#00A0F0] font-semibold">{formatTimecode(playheadSec, fps)}</span>
           <span className="text-zinc-600">/</span>
           <span className="text-zinc-400">{formatTimecode(durationSec, fps)}</span>
         </div>
@@ -237,7 +237,7 @@ export const PreviewCanvas: React.FC = () => {
             type="button"
             onClick={() => handleSeek(0)}
             title="Jump to Start"
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-[#0B1B3B] transition-colors cursor-pointer"
           >
             <SkipBack className="w-4 h-4" />
           </button>
@@ -246,7 +246,7 @@ export const PreviewCanvas: React.FC = () => {
             type="button"
             onClick={() => handleStepFrame(-1)}
             title="Previous Frame (Left Arrow)"
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-[#0B1B3B] transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -255,7 +255,7 @@ export const PreviewCanvas: React.FC = () => {
             type="button"
             onClick={handleTogglePlay}
             title="Play / Pause (Space)"
-            className="w-8 h-8 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center shadow-md shadow-indigo-600/30 transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#F07000] hover:bg-[#ff7f14] text-white flex items-center justify-center shadow-md shadow-[#F07000]/30 transition-colors cursor-pointer"
           >
             {isPlaying ? (
               <Pause className="w-4 h-4 fill-current" />
@@ -268,7 +268,7 @@ export const PreviewCanvas: React.FC = () => {
             type="button"
             onClick={() => handleStepFrame(1)}
             title="Next Frame (Right Arrow)"
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-[#0B1B3B] transition-colors cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -283,14 +283,14 @@ export const PreviewCanvas: React.FC = () => {
             step={0.01}
             value={Math.min(playheadSec, Math.max(1, durationSec))}
             onChange={(e) => handleSeek(parseFloat(e.target.value))}
-            className="hidden lg:block w-28 h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+            className="hidden lg:block w-28 h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#F07000]"
           />
 
           <button
             type="button"
             onClick={() => setMasterMuted((m) => !m)}
             title={masterMuted ? 'Unmute Preview' : 'Mute Preview'}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 cursor-pointer"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-[#0B1B3B] cursor-pointer"
           >
             {masterMuted ? (
               <VolumeX className="w-4 h-4 text-red-400" />
@@ -302,7 +302,7 @@ export const PreviewCanvas: React.FC = () => {
           <select
             value={zoomMode}
             onChange={(e) => setZoomMode(e.target.value as 'fit' | '50' | '100')}
-            className="bg-zinc-900 border border-zinc-800 rounded-md px-2 py-1 text-[11px] text-zinc-300 focus:outline-none"
+            className="bg-[#0A162E] border border-[#162B52] rounded-md px-2 py-1 text-[11px] text-zinc-300 focus:outline-none"
           >
             <option value="fit">Fit</option>
             <option value="50">50%</option>

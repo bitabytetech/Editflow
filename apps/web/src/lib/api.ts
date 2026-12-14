@@ -29,11 +29,25 @@ export class ApiOfflineError extends Error {
 
 export class ApiHttpError extends Error {
   status: number;
-  constructor(status: number, message: string) {
+  requiresVerification?: boolean;
+  email?: string;
+  constructor(
+    status: number,
+    message: string,
+    extra?: { requiresVerification?: boolean; email?: string }
+  ) {
     super(message);
     this.name = 'ApiHttpError';
     this.status = status;
+    this.requiresVerification = extra?.requiresVerification;
+    this.email = extra?.email;
   }
+}
+
+export interface RegisterPendingResponse {
+  requiresVerification: true;
+  email: string;
+  message: string;
 }
 
 export function getGuestId(): string {
@@ -127,13 +141,21 @@ async function authRequest<T>(path: string, init: RequestInit = {}): Promise<T> 
 
   if (!res.ok) {
     let msg = `Request failed with status ${res.status}`;
+    let extra: { requiresVerification?: boolean; email?: string } | undefined;
     try {
-      const data = (await res.json()) as { error?: string };
+      const data = (await res.json()) as {
+        error?: string;
+        requiresVerification?: boolean;
+        email?: string;
+      };
       if (data?.error) msg = data.error;
+      if (data?.requiresVerification) {
+        extra = { requiresVerification: true, email: data.email };
+      }
     } catch {
       // ignore json parse error
     }
-    throw new ApiHttpError(res.status, msg);
+    throw new ApiHttpError(res.status, msg, extra);
   }
 
   return (await res.json()) as T;
@@ -195,13 +217,33 @@ function writeLocalExports(jobs: ExportJob[]): void {
  */
 export const api = {
   auth: {
-    async register(payload: { name: string; email: string; password: string }): Promise<AuthResponse> {
-      const data = await authRequest<AuthResponse>('/auth/register', {
+    async register(payload: {
+      name: string;
+      email: string;
+      password: string;
+    }): Promise<RegisterPendingResponse> {
+      return authRequest<RegisterPendingResponse>('/auth/register', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+    },
+
+    async verifyEmail(payload: { email: string; code: string }): Promise<AuthResponse> {
+      const data = await authRequest<AuthResponse>('/auth/verify-email', {
         method: 'POST',
         body: JSON.stringify(payload),
       });
       setAuthSession(data);
       return data;
+    },
+
+    async resendVerification(payload: {
+      email: string;
+    }): Promise<{ ok: boolean; message: string }> {
+      return authRequest<{ ok: boolean; message: string }>('/auth/resend-verification', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
     },
 
     async login(payload: { email: string; password: string }): Promise<AuthResponse> {

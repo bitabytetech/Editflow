@@ -1,12 +1,11 @@
 import { NextResponse } from 'next/server';
-import type { AuthResponse } from '@editflow/shared-types';
 import {
-  createUser,
+  createOrUpdatePendingUser,
   EMAIL_REGEX,
-  findUserByEmail,
   handleAuthRouteError,
-  signAuthToken,
+  issueVerificationCode,
 } from '@/lib/server/auth';
+import { sendVerificationEmail } from '@/lib/server/email';
 
 export const runtime = 'nodejs';
 
@@ -38,18 +37,30 @@ export async function POST(req: Request) {
       );
     }
 
-    const existing = await findUserByEmail(email);
-    if (existing) {
-      return NextResponse.json(
-        { error: 'An account with this email already exists' },
-        { status: 409 }
-      );
+    let user;
+    try {
+      user = await createOrUpdatePendingUser({ name, email, password });
+    } catch (err) {
+      if (err instanceof Error && err.message === 'ALREADY_VERIFIED') {
+        return NextResponse.json(
+          { error: 'An account with this email already exists' },
+          { status: 409 }
+        );
+      }
+      throw err;
     }
 
-    const user = await createUser({ name, email, password });
-    const token = signAuthToken(user.id);
-    const response: AuthResponse = { user, token };
-    return NextResponse.json(response, { status: 201 });
+    const code = await issueVerificationCode(user.email);
+    await sendVerificationEmail({ to: user.email, name: user.name, code });
+
+    return NextResponse.json(
+      {
+        requiresVerification: true,
+        email: user.email,
+        message: 'A 6-digit verification code has been sent to your email.',
+      },
+      { status: 201 }
+    );
   } catch (err) {
     return handleAuthRouteError('register user', err);
   }

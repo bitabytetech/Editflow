@@ -13,11 +13,11 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const base =
-    'inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/50 disabled:opacity-40 disabled:pointer-events-none cursor-pointer';
+    'inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#00A0F0]/50 disabled:opacity-40 disabled:pointer-events-none cursor-pointer';
   const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
-    primary: 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm',
-    secondary: 'bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700',
-    ghost: 'bg-transparent hover:bg-zinc-800/80 text-zinc-300 hover:text-white',
+    primary: 'bg-[#F07000] hover:bg-[#ff7f14] text-white shadow-sm shadow-[#F07000]/20',
+    secondary: 'bg-[#0B1B3B] hover:bg-[#132A57] text-zinc-100 border border-[#1B376C]',
+    ghost: 'bg-transparent hover:bg-[#0B1B3B] text-zinc-300 hover:text-white',
     danger: 'bg-red-600/90 hover:bg-red-500 text-white',
   };
   const sizes: Record<NonNullable<ButtonProps['size']>, string> = {
@@ -71,7 +71,7 @@ export const SliderField: React.FC<SliderFieldProps> = ({
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+        className="w-full h-1.5 bg-[#12264B] rounded-lg appearance-none cursor-pointer accent-[#F07000]"
       />
     </div>
   );
@@ -79,13 +79,15 @@ export const SliderField: React.FC<SliderFieldProps> = ({
 
 export const Badge: React.FC<{
   children: React.ReactNode;
-  tone?: 'indigo' | 'emerald' | 'amber' | 'zinc';
+  tone?: 'indigo' | 'cyan' | 'orange' | 'emerald' | 'amber' | 'zinc';
 }> = ({ children, tone = 'zinc' }) => {
   const tones = {
-    indigo: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+    indigo: 'bg-[#00A0F0]/15 text-[#38BDF8] border-[#00A0F0]/35',
+    cyan: 'bg-[#00A0F0]/15 text-[#38BDF8] border-[#00A0F0]/35',
+    orange: 'bg-[#F07000]/15 text-[#FF9333] border-[#F07000]/35',
     emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
     amber: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-    zinc: 'bg-zinc-800 text-zinc-300 border-zinc-700',
+    zinc: 'bg-[#0B1B3B] text-zinc-300 border-[#1B376C]',
   };
   return (
     <span
@@ -101,12 +103,12 @@ export const PanelHeader: React.FC<{
   subtitle?: string;
   right?: React.ReactNode;
 }> = ({ title, subtitle, right }) => (
-  <div className="flex items-center justify-between px-3 py-2.5 border-b border-zinc-800">
+  <div className="flex items-center justify-between px-3 py-2.5 border-b border-[#162B52]">
     <div>
       <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-200">
         {title}
       </h3>
-      {subtitle && <p className="text-[11px] text-zinc-500">{subtitle}</p>}
+      {subtitle && <p className="text-[11px] text-zinc-400">{subtitle}</p>}
     </div>
     {right}
   </div>

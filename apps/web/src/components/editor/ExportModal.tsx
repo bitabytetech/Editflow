@@ -193,11 +193,11 @@ export const ExportModal: React.FC<ExportModalProps> = ({ open, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+      <div className="w-full max-w-md rounded-2xl border border-[#162B52] bg-[#0A162E] shadow-2xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#162B52] flex items-center justify-between">
           <div>
             <h2 className="text-base font-semibold text-white flex items-center gap-2">
-              {!isLoggedIn && !verifyingAuth && <Lock className="w-4 h-4 text-indigo-400" />}
+              {!isLoggedIn && !verifyingAuth && <Lock className="w-4 h-4 text-[#00A0F0]" />}
               {isLoggedIn ? 'Export Video' : 'Sign In to Export'}
             </h2>
             <p className="text-xs text-zinc-400">
@@ -210,7 +210,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ open, onClose }) => {
             type="button"
             onClick={onClose}
             disabled={exporting}
-            className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 disabled:opacity-40 cursor-pointer"
+            className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-[#0B1B3B] disabled:opacity-40 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -218,7 +218,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ open, onClose }) => {
 
         {verifyingAuth && !isLoggedIn ? (
           <div className="p-8 flex flex-col items-center justify-center gap-3 text-xs text-zinc-400">
-            <Loader2 className="w-5 h-5 animate-spin text-indigo-400" />
+            <Loader2 className="w-5 h-5 animate-spin text-[#00A0F0]" />
             <span>Checking account session...</span>
           </div>
         ) : !isLoggedIn ? (
@@ -252,7 +252,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ open, onClose }) => {
                   value={filename}
                   disabled={exporting}
                   onChange={(e) => setFilename(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl bg-[#050C1B] border border-[#162B52] text-sm text-white focus:outline-none focus:border-[#00A0F0]"
                 />
               </div>
 
@@ -263,7 +263,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ open, onClose }) => {
                     value={format}
                     disabled={exporting}
                     onChange={(e) => setFormat(e.target.value as ExportFormat)}
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-xl bg-[#050C1B] border border-[#162B52] text-sm text-white"
                   >
                     <option value="mp4">MP4 (H.264 / AAC)</option>
                     <option value="webm">WebM (VP9 / Opus)</option>
@@ -276,7 +276,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ open, onClose }) => {
                     value={preset}
                     disabled={exporting}
                     onChange={(e) => setPreset(e.target.value as ExportResolutionPreset)}
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-xl bg-[#050C1B] border border-[#162B52] text-sm text-white"
                   >
                     <option value="720p">720p HD</option>
                     <option value="1080p">1080p Full HD</option>
@@ -293,7 +293,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ open, onClose }) => {
                     value={fps}
                     disabled={exporting}
                     onChange={(e) => setFps(Number(e.target.value) as 24 | 25 | 30 | 50 | 60)}
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-xl bg-[#050C1B] border border-[#162B52] text-sm text-white"
                   >
                     {[24, 25, 30, 50, 60].map((f) => (
                       <option key={f} value={f}>
@@ -314,12 +314,12 @@ export const ExportModal: React.FC<ExportModalProps> = ({ open, onClose }) => {
                     value={bitrateMbps}
                     disabled={exporting}
                     onChange={(e) => setBitrateMbps(Number(e.target.value))}
-                    className="w-full mt-2 accent-indigo-500"
+                    className="w-full mt-2 accent-[#F07000]"
                   />
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-zinc-950/60 border border-zinc-800 flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="p-2.5 rounded-xl bg-[#050C1B]/80 border border-[#162B52] flex items-center justify-between text-[11px] text-zinc-400">
                 <span>Output Dimensions</span>
                 <span className="font-mono text-zinc-200">
                   {width}×{height} • {fps}fps
@@ -328,23 +328,23 @@ export const ExportModal: React.FC<ExportModalProps> = ({ open, onClose }) => {
 
               {/* Progress */}
               {progress && (exporting || progress.phase === 'completed') && (
-                <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+                <div className="p-3 rounded-xl bg-[#050C1B] border border-[#162B52] space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-medium text-zinc-200 flex items-center gap-1.5">
                       {exporting ? (
-                        <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-400" />
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#00A0F0]" />
                       ) : (
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                       )}
                       {progress.message}
                     </span>
-                    <span className="font-mono text-indigo-400">
+                    <span className="font-mono text-[#00A0F0]">
                       {Math.round(progress.progress)}%
                     </span>
                   </div>
                   <div className="h-2 rounded-full bg-zinc-800 overflow-hidden">
                     <div
-                      className="h-full bg-indigo-500 transition-all duration-150"
+                      className="h-full bg-[#F07000] transition-all duration-150"
                       style={{ width: `${Math.min(100, Math.max(0, progress.progress))}%` }}
                     />
                   </div>
@@ -373,7 +373,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ open, onClose }) => {
               )}
             </div>
 
-            <div className="px-5 py-4 border-t border-zinc-800 flex items-center justify-end gap-2.5 bg-zinc-950/60">
+            <div className="px-5 py-4 border-t border-[#162B52] flex items-center justify-end gap-2.5 bg-[#050C1B]/80">
               {exporting ? (
                 <Button variant="danger" onClick={handleCancel}>
                   Cancel Export

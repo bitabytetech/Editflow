@@ -1,4 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#4f46e5"/>
-  <path d="M12 9.5L23 16L12 22.5V9.5Z" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
+  <!-- Digital squares -->
+  <rect x="10" y="9" width="5" height="5" rx="1" fill="#002050"/>
+  <rect x="16" y="13" width="5" height="5" rx="1" fill="#F07000"/>
+  <rect x="8" y="16" width="5" height="5" rx="1" fill="#00A0F0"/>
+  <rect x="14" y="20" width="4" height="4" rx="1" fill="#002050"/>
+  <!-- Main B symbol -->
+  <path d="M21 14h16c7 0 12 4 12 10 0 4-2.4 7-6 8.3 4.3 1.3 7 4.7 7 9.2 0 6.5-5.3 10.5-13.2 10.5H20l6-12h9.5c2.7 0 4.5-1.3 4.5-3.4 0-2.1-1.8-3.3-4.5-3.3H28l3.5-7h4.8c2.4 0 4-1.1 4-3 0-1.9-1.6-3-4-3H21V14z" fill="#002050"/>
+  <!-- Integrated T element -->
+  <path d="M13 30c6-5 14-6 23-6l-2.5 5.5h-4.5L23.5 47h-6l5-15.5c-4 0.5-7.5 1.8-9.5 3.5V30z" fill="#F07000"/>
+  <!-- Bright Cyan orbit -->
+  <path d="M11 45c6 8 24 9 37 0 6-4 9-9 8-13-1 5-6 9-12 12-12 6-27 5-33-2v3z" fill="#00A0F0"/>
 </svg>

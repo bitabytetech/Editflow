@@ -74,7 +74,7 @@ export const InspectorPanel: React.FC = () => {
 
   if (!clip) {
     return (
-      <aside className="w-76 shrink-0 border-l border-zinc-800 bg-zinc-950 flex flex-col h-full min-h-0">
+      <aside className="w-76 shrink-0 border-l border-[#162B52] bg-[#050C1B] flex flex-col h-full min-h-0">
         <PanelHeader title="Project Properties" subtitle="Canvas & Output" />
         <div className="p-4 space-y-4 text-xs">
           <div>
@@ -90,7 +90,7 @@ export const InspectorPanel: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3 rounded-xl border border-zinc-800 bg-zinc-900/50 space-y-1.5">
+          <div className="p-3 rounded-xl border border-[#162B52] bg-[#0A162E]/50 space-y-1.5">
             <div className="flex justify-between">
               <span className="text-zinc-500">Resolution</span>
               <span className="font-mono text-zinc-200">
@@ -139,7 +139,7 @@ export const InspectorPanel: React.FC = () => {
   const activeTab = tabs.some((t) => t.id === tab) ? tab : tabs[0]?.id ?? 'audio';
 
   return (
-    <aside className="w-76 shrink-0 border-l border-zinc-800 bg-zinc-950 flex flex-col h-full min-h-0">
+    <aside className="w-76 shrink-0 border-l border-[#162B52] bg-[#050C1B] flex flex-col h-full min-h-0">
       <PanelHeader
         title="Inspector"
         subtitle={clip.name}
@@ -151,7 +151,7 @@ export const InspectorPanel: React.FC = () => {
       />
 
       {/* Sub-tabs */}
-      <div className="flex border-b border-zinc-800 px-2 pt-1.5 gap-1 overflow-x-auto">
+      <div className="flex border-b border-[#162B52] px-2 pt-1.5 gap-1 overflow-x-auto">
         {tabs.map((t) => {
           const Icon = t.icon;
           const active = activeTab === t.id;
@@ -162,7 +162,7 @@ export const InspectorPanel: React.FC = () => {
               onClick={() => setTab(t.id)}
               className={`px-2.5 py-1.5 rounded-t-lg text-[11px] font-medium flex items-center gap-1 border-b-2 transition-colors cursor-pointer shrink-0 ${
                 active
-                  ? 'border-indigo-500 text-white bg-zinc-900/60'
+                  ? 'border-[#00A0F0] text-white bg-[#0A162E]/75'
                   : 'border-transparent text-zinc-500 hover:text-zinc-300'
               }`}
             >
@@ -257,7 +257,7 @@ export const InspectorPanel: React.FC = () => {
               </Button>
             </div>
 
-            <div className="pt-3 border-t border-zinc-800 space-y-3">
+            <div className="pt-3 border-t border-[#162B52] space-y-3">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                 Crop
               </div>
@@ -298,7 +298,7 @@ export const InspectorPanel: React.FC = () => {
             </div>
 
             {clip.type === 'video' && (
-              <div className="pt-3 border-t border-zinc-800 space-y-3">
+              <div className="pt-3 border-t border-[#162B52] space-y-3">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                   Speed & Time
                 </div>
@@ -348,7 +348,7 @@ export const InspectorPanel: React.FC = () => {
               <select
                 value={clip.filter}
                 onChange={(e) => updateClip(clip.id, { filter: e.target.value as FilterPreset })}
-                className="w-full px-2.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-indigo-500"
+                className="w-full px-2.5 py-2 rounded-lg bg-[#0A162E] border border-[#162B52] text-zinc-100 focus:outline-none focus:border-[#00A0F0]"
               >
                 {FILTER_PRESETS.map((f) => (
                   <option key={f} value={f}>
@@ -403,7 +403,7 @@ export const InspectorPanel: React.FC = () => {
               onChange={(hue) => updateClip(clip.id, { color: { ...clip.color, hue } }, false)}
             />
 
-            <div className="pt-3 border-t border-zinc-800 space-y-3">
+            <div className="pt-3 border-t border-[#162B52] space-y-3">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                 Effects
               </div>
@@ -434,7 +434,7 @@ export const InspectorPanel: React.FC = () => {
               />
             </div>
 
-            <div className="pt-3 border-t border-zinc-800 space-y-3">
+            <div className="pt-3 border-t border-[#162B52] space-y-3">
               <label className="flex items-center justify-between cursor-pointer">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                   Chroma Key (Green Screen)
@@ -447,7 +447,7 @@ export const InspectorPanel: React.FC = () => {
                       chromaKey: { ...clip.chromaKey, enabled: e.target.checked },
                     })
                   }
-                  className="accent-indigo-500"
+                  className="accent-[#F07000]"
                 />
               </label>
               {clip.chromaKey.enabled && (
@@ -507,7 +507,7 @@ export const InspectorPanel: React.FC = () => {
                     },
                   })
                 }
-                className="w-full px-2.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100"
+                className="w-full px-2.5 py-2 rounded-lg bg-[#0A162E] border border-[#162B52] text-zinc-100"
               >
                 {TRANSITIONS.map((tr) => (
                   <option key={tr} value={tr}>
@@ -530,7 +530,7 @@ export const InspectorPanel: React.FC = () => {
               />
             </div>
 
-            <div className="pt-3 border-t border-zinc-800 space-y-3">
+            <div className="pt-3 border-t border-[#162B52] space-y-3">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                 Transition Out
               </div>
@@ -544,7 +544,7 @@ export const InspectorPanel: React.FC = () => {
                     },
                   })
                 }
-                className="w-full px-2.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100"
+                className="w-full px-2.5 py-2 rounded-lg bg-[#0A162E] border border-[#162B52] text-zinc-100"
               >
                 {TRANSITIONS.map((tr) => (
                   <option key={tr} value={tr}>
@@ -567,7 +567,7 @@ export const InspectorPanel: React.FC = () => {
               />
             </div>
 
-            <div className="pt-3 border-t border-zinc-800 space-y-2.5">
+            <div className="pt-3 border-t border-[#162B52] space-y-2.5">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                 Keyframes
               </div>
@@ -575,7 +575,7 @@ export const InspectorPanel: React.FC = () => {
                 <select
                   value={kfProp}
                   onChange={(e) => setKfProp(e.target.value as KeyframeProperty)}
-                  className="flex-1 px-2 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100"
+                  className="flex-1 px-2 py-1.5 rounded-lg bg-[#0A162E] border border-[#162B52] text-zinc-100"
                 >
                   <option value="x">Position X</option>
                   <option value="y">Position Y</option>
@@ -600,7 +600,7 @@ export const InspectorPanel: React.FC = () => {
                   {clip.keyframes.map((kf) => (
                     <div
                       key={kf.id}
-                      className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800"
+                      className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#0A162E] border border-[#162B52]"
                     >
                       <span className="font-mono text-[11px] text-zinc-300">
                         {kf.property} @ {kf.timeOffsetSec.toFixed(2)}s = {kf.value.toFixed(2)}
@@ -722,7 +722,7 @@ export const InspectorPanel: React.FC = () => {
                 onChange={(e) =>
                   updateClip(clip.id, { text: { ...clip.text!, text: e.target.value } }, false)
                 }
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-800 p-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+                className="w-full rounded-lg bg-[#0A162E] border border-[#162B52] p-2 text-xs text-white focus:outline-none focus:border-[#00A0F0]"
               />
             </div>
 
@@ -759,7 +759,7 @@ export const InspectorPanel: React.FC = () => {
                       text: { ...clip.text!, animation: e.target.value as TextAnimationType },
                     })
                   }
-                  className="w-full h-8 px-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100"
+                  className="w-full h-8 px-2 rounded-lg bg-[#0A162E] border border-[#162B52] text-zinc-100"
                 >
                   {TEXT_ANIMATIONS.map((a) => (
                     <option key={a} value={a}>
@@ -798,7 +798,7 @@ export const InspectorPanel: React.FC = () => {
                       graphic: { ...clip.graphic!, label: e.target.value },
                     })
                   }
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-white"
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-[#0A162E] border border-[#162B52] text-white"
                 />
               </div>
             )}

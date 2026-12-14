@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ['mongoose', 'bcryptjs', 'jsonwebtoken'],
+  serverExternalPackages: ['mongoose', 'bcryptjs', 'jsonwebtoken', 'nodemailer'],
   transpilePackages: [
     '@editflow/shared-types',
     '@editflow/timeline-engine',

@@ -3,6 +3,7 @@ import {
   findUserById,
   getBearerUserId,
   handleAuthRouteError,
+  toPublicUser,
   updateUserProfile,
 } from '@/lib/server/auth';
 
@@ -15,11 +16,14 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
     }
 
-    const user = await findUserById(userId);
-    if (!user) {
+    const storedUser = await findUserById(userId);
+    if (!storedUser) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
-    return NextResponse.json({ user });
+    if (!storedUser.emailVerified) {
+      return NextResponse.json({ error: 'Email verification required' }, { status: 401 });
+    }
+    return NextResponse.json({ user: toPublicUser(storedUser) });
   } catch (err) {
     return handleAuthRouteError('load profile', err);
   }

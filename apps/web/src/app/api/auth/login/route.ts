@@ -3,10 +3,13 @@ import type { AuthResponse } from '@editflow/shared-types';
 import {
   findUserByEmail,
   handleAuthRouteError,
+  issueVerificationCode,
+  OTP_RESEND_COOLDOWN_MS,
   signAuthToken,
   toPublicUser,
   verifyPassword,
 } from '@/lib/server/auth';
+import { sendVerificationEmail } from '@/lib/server/email';
 
 export const runtime = 'nodejs';
 
@@ -32,6 +35,25 @@ export async function POST(req: Request) {
     const matches = await verifyPassword(password, storedUser.passwordHash);
     if (!matches) {
       return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
+    }
+
+    if (!storedUser.emailVerified) {
+      const lastSentMs = storedUser.verificationSentAt ? Date.parse(storedUser.verificationSentAt) : 0;
+      const isExpired =
+        !storedUser.verificationCodeExpiresAt ||
+        Date.now() > Date.parse(storedUser.verificationCodeExpiresAt);
+      if (isExpired || Date.now() - lastSentMs >= OTP_RESEND_COOLDOWN_MS) {
+        const code = await issueVerificationCode(storedUser.email);
+        await sendVerificationEmail({ to: storedUser.email, name: storedUser.name, code });
+      }
+      return NextResponse.json(
+        {
+          error: 'Please verify your email address. Enter the 6-digit code sent to your inbox.',
+          requiresVerification: true,
+          email: storedUser.email,
+        },
+        { status: 403 }
+      );
     }
 
     const user = toPublicUser(storedUser);

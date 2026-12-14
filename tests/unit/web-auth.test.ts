@@ -5,11 +5,13 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { GET as getHealth } from '../../apps/web/src/app/api/health/route';
 import { POST as registerUser } from '../../apps/web/src/app/api/auth/register/route';
 import { POST as loginUser } from '../../apps/web/src/app/api/auth/login/route';
+import { POST as verifyEmail } from '../../apps/web/src/app/api/auth/verify-email/route';
 import { GET as getMe, PATCH as patchMe } from '../../apps/web/src/app/api/auth/me/route';
+import { getLastDevOtp } from '../../apps/web/src/lib/server/email';
 
 const DEV_USERS_FILE = path.join(os.tmpdir(), 'bitabyte-studio-dev-users.json');
 
-describe('apps/web Next.js auth API routes', () => {
+describe('apps/web Next.js auth & email verification API routes', () => {
   let originalUsersContent: string | null = null;
 
   afterAll(async () => {
@@ -34,11 +36,11 @@ describe('apps/web Next.js auth API routes', () => {
     expect(body.mediaStorage).toBe('browser-only');
   });
 
-  it('supports register -> duplicate check -> login -> me -> patchMe', async () => {
+  it('supports register -> unverified login blocked -> verify OTP -> duplicate check -> login -> me', async () => {
     const email = `bitabyte-${Date.now()}-${Math.random().toString(36).slice(2, 7)}@bitabyte.in`;
     const password = 'strongpassword123';
 
-    // 1. Register
+    // 1. Register sends OTP and requires verification
     const regRes = await registerUser(
       new Request('http://localhost/api/auth/register', {
         method: 'POST',
@@ -48,13 +50,55 @@ describe('apps/web Next.js auth API routes', () => {
     );
     expect(regRes.status).toBe(201);
     const regBody = (await regRes.json()) as {
+      requiresVerification: boolean;
+      email: string;
+    };
+    expect(regBody.requiresVerification).toBe(true);
+    expect(regBody.email).toBe(email);
+
+    const otp = getLastDevOtp(email);
+    expect(otp).toMatch(/^\d{6}$/);
+
+    // 2. Login before verification returns 403 requiresVerification
+    const unverifiedLogin = await loginUser(
+      new Request('http://localhost/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      })
+    );
+    expect(unverifiedLogin.status).toBe(403);
+    const unverifiedBody = (await unverifiedLogin.json()) as { requiresVerification: boolean };
+    expect(unverifiedBody.requiresVerification).toBe(true);
+
+    // 3. Wrong OTP fails with 400
+    const wrongOtp = otp === '000000' ? '111111' : '000000';
+    const badVerify = await verifyEmail(
+      new Request('http://localhost/api/auth/verify-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, code: wrongOtp }),
+      })
+    );
+    expect(badVerify.status).toBe(400);
+
+    // 4. Correct OTP verifies user and returns token
+    const verifyRes = await verifyEmail(
+      new Request('http://localhost/api/auth/verify-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, code: otp }),
+      })
+    );
+    expect(verifyRes.status).toBe(200);
+    const verifyBody = (await verifyRes.json()) as {
       user: { id: string; name: string; email: string };
       token: string;
     };
-    expect(regBody.user.email).toBe(email);
-    expect(regBody.token).toBeTruthy();
+    expect(verifyBody.user.email).toBe(email);
+    expect(verifyBody.token).toBeTruthy();
 
-    // 2. Duplicate registration returns 409
+    // 5. Duplicate registration for verified account returns 409
     const dupRes = await registerUser(
       new Request('http://localhost/api/auth/register', {
         method: 'POST',
@@ -64,7 +108,7 @@ describe('apps/web Next.js auth API routes', () => {
     );
     expect(dupRes.status).toBe(409);
 
-    // 3. Invalid password fails with 401
+    // 6. Invalid password fails with 401
     const badLogin = await loginUser(
       new Request('http://localhost/api/auth/login', {
         method: 'POST',
@@ -74,7 +118,7 @@ describe('apps/web Next.js auth API routes', () => {
     );
     expect(badLogin.status).toBe(401);
 
-    // 4. Valid login succeeds
+    // 7. Verified login succeeds
     const loginRes = await loginUser(
       new Request('http://localhost/api/auth/login', {
         method: 'POST',
@@ -86,11 +130,11 @@ describe('apps/web Next.js auth API routes', () => {
     const loginBody = (await loginRes.json()) as { token: string };
     expect(loginBody.token).toBeTruthy();
 
-    // 5. Unauthenticated /me fails with 401
+    // 8. Unauthenticated /me fails with 401
     const unauthMe = await getMe(new Request('http://localhost/api/auth/me'));
     expect(unauthMe.status).toBe(401);
 
-    // 6. Authenticated /me returns user
+    // 9. Authenticated /me returns user
     const authMe = await getMe(
       new Request('http://localhost/api/auth/me', {
         headers: { Authorization: `Bearer ${loginBody.token}` },
@@ -100,7 +144,7 @@ describe('apps/web Next.js auth API routes', () => {
     const meBody = (await authMe.json()) as { user: { name: string } };
     expect(meBody.user.name).toBe('Deepak K');
 
-    // 7. PATCH /me updates name
+    // 10. PATCH /me updates name
     const patchRes = await patchMe(
       new Request('http://localhost/api/auth/me', {
         method: 'PATCH',

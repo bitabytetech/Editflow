@@ -170,15 +170,15 @@ function EditorWorkspaceInner() {
 
   if (loading || !project) {
     return (
-      <div className="h-screen w-screen bg-[#09090b] flex flex-col items-center justify-center gap-3 text-zinc-400">
-        <Loader2 className="w-7 h-7 animate-spin text-indigo-500" />
+      <div className="h-screen w-screen bg-[#050C1B] flex flex-col items-center justify-center gap-3 text-zinc-400">
+        <Loader2 className="w-7 h-7 animate-spin text-[#F07000]" />
         <span className="text-sm">Loading BitaByte Studio...</span>
       </div>
     );
   }
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#09090b] text-zinc-100">
+    <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#050C1B] text-zinc-100">
       <EditorHeader onSave={() => void handleSave()} onOpenExport={() => setExportOpen(true)} />
 
       <div className="flex-1 min-h-0 flex overflow-hidden">
@@ -198,8 +198,8 @@ export default function EditorPage() {
   return (
     <Suspense
       fallback={
-        <div className="h-screen w-screen bg-[#09090b] flex items-center justify-center text-zinc-400">
-          <Loader2 className="w-7 h-7 animate-spin text-indigo-500" />
+        <div className="h-screen w-screen bg-[#050C1B] flex items-center justify-center text-zinc-400">
+          <Loader2 className="w-7 h-7 animate-spin text-[#F07000]" />
         </div>
       }
     >

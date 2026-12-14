@@ -25,18 +25,18 @@ import { snapTimeToGridOrClips } from '@editflow/timeline-engine';
 import { useEditorStore } from '@/store/editorStore';
 
 const CLIP_COLORS: Record<TimelineClip['type'], string> = {
-  video: 'bg-indigo-600/80 border-indigo-400/70',
+  video: 'bg-[#002050] border-[#00A0F0]/70',
   audio: 'bg-emerald-600/80 border-emerald-400/70',
   image: 'bg-amber-600/80 border-amber-400/70',
   text: 'bg-sky-600/80 border-sky-400/70',
-  graphic: 'bg-purple-600/80 border-purple-400/70',
+  graphic: 'bg-[#F07000]/80 border-[#FF9333]/80',
 };
 
 function TrackIcon({ type }: { type: TrackType }) {
   if (type === 'audio') return <Music className="w-3.5 h-3.5 text-emerald-400" />;
   if (type === 'text') return <Type className="w-3.5 h-3.5 text-sky-400" />;
-  if (type === 'sticker') return <Sticker className="w-3.5 h-3.5 text-purple-400" />;
-  return <Film className="w-3.5 h-3.5 text-indigo-400" />;
+  if (type === 'sticker') return <Sticker className="w-3.5 h-3.5 text-[#F07000]" />;
+  return <Film className="w-3.5 h-3.5 text-[#00A0F0]" />;
 }
 
 export const TimelinePanel: React.FC = () => {
@@ -188,15 +188,15 @@ export const TimelinePanel: React.FC = () => {
   };
 
   return (
-    <section className="h-64 shrink-0 border-t border-zinc-800 bg-zinc-950 flex flex-col select-none">
+    <section className="h-64 shrink-0 border-t border-[#162B52] bg-[#050C1B] flex flex-col select-none">
       {/* Timeline Toolbar */}
-      <div className="h-10 shrink-0 border-b border-zinc-800 px-3 flex items-center justify-between gap-3 bg-zinc-900/40">
+      <div className="h-10 shrink-0 border-b border-[#162B52] px-3 flex items-center justify-between gap-3 bg-[#0A162E]/40">
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => splitAtPlayhead()}
             title="Split at Playhead (S)"
-            className="px-2 py-1 rounded-md text-xs text-zinc-300 hover:text-white hover:bg-zinc-800 flex items-center gap-1 cursor-pointer"
+            className="px-2 py-1 rounded-md text-xs text-zinc-300 hover:text-white hover:bg-[#0B1B3B] flex items-center gap-1 cursor-pointer"
           >
             <Scissors className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Split</span>
@@ -207,7 +207,7 @@ export const TimelinePanel: React.FC = () => {
             onClick={mergeSelected}
             disabled={!selectedClipId}
             title="Merge with Adjacent Clip"
-            className="px-2 py-1 rounded-md text-xs text-zinc-300 hover:text-white hover:bg-zinc-800 disabled:opacity-35 flex items-center gap-1 cursor-pointer"
+            className="px-2 py-1 rounded-md text-xs text-zinc-300 hover:text-white hover:bg-[#0B1B3B] disabled:opacity-35 flex items-center gap-1 cursor-pointer"
           >
             <Merge className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Merge</span>
@@ -218,7 +218,7 @@ export const TimelinePanel: React.FC = () => {
             onClick={duplicateSelected}
             disabled={!selectedClipId}
             title="Duplicate Selected Clip"
-            className="px-2 py-1 rounded-md text-xs text-zinc-300 hover:text-white hover:bg-zinc-800 disabled:opacity-35 flex items-center gap-1 cursor-pointer"
+            className="px-2 py-1 rounded-md text-xs text-zinc-300 hover:text-white hover:bg-[#0B1B3B] disabled:opacity-35 flex items-center gap-1 cursor-pointer"
           >
             <Copy className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Duplicate</span>
@@ -229,7 +229,7 @@ export const TimelinePanel: React.FC = () => {
             onClick={deleteSelected}
             disabled={!selectedClipId}
             title="Delete Selected Clip (Del)"
-            className="px-2 py-1 rounded-md text-xs text-zinc-300 hover:text-red-400 hover:bg-zinc-800 disabled:opacity-35 flex items-center gap-1 cursor-pointer"
+            className="px-2 py-1 rounded-md text-xs text-zinc-300 hover:text-red-400 hover:bg-[#0B1B3B] disabled:opacity-35 flex items-center gap-1 cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Delete</span>
@@ -243,8 +243,8 @@ export const TimelinePanel: React.FC = () => {
             title="Toggle Snap"
             className={`px-2 py-1 rounded-md text-xs flex items-center gap-1 cursor-pointer ${
               snapEnabled
-                ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30'
-                : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
+                ? 'bg-[#00A0F0]/15 text-[#38BDF8] border border-[#00A0F0]/40'
+                : 'text-zinc-400 hover:text-white hover:bg-[#0B1B3B]'
             }`}
           >
             <Magnet className="w-3.5 h-3.5" />
@@ -257,14 +257,14 @@ export const TimelinePanel: React.FC = () => {
             <button
               type="button"
               onClick={() => addTrack('video')}
-              className="px-2 py-1 rounded-md text-[11px] bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 flex items-center gap-1 cursor-pointer"
+              className="px-2 py-1 rounded-md text-[11px] bg-[#0A162E] hover:bg-[#0B1B3B] border border-[#162B52] text-zinc-300 flex items-center gap-1 cursor-pointer"
             >
               <Plus className="w-3 h-3" /> Video
             </button>
             <button
               type="button"
               onClick={() => addTrack('audio')}
-              className="px-2 py-1 rounded-md text-[11px] bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 flex items-center gap-1 cursor-pointer"
+              className="px-2 py-1 rounded-md text-[11px] bg-[#0A162E] hover:bg-[#0B1B3B] border border-[#162B52] text-zinc-300 flex items-center gap-1 cursor-pointer"
             >
               <Plus className="w-3 h-3" /> Audio
             </button>
@@ -278,7 +278,7 @@ export const TimelinePanel: React.FC = () => {
               max={150}
               value={zoomPxPerSec}
               onChange={(e) => setZoomPxPerSec(Number(e.target.value))}
-              className="w-24 h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+              className="w-24 h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#F07000]"
             />
           </div>
         </div>
@@ -287,15 +287,15 @@ export const TimelinePanel: React.FC = () => {
       {/* Tracks & Ruler Body */}
       <div className="flex-1 min-h-0 flex overflow-hidden">
         {/* Left Track Headers */}
-        <div className="w-48 shrink-0 border-r border-zinc-800 bg-zinc-950 flex flex-col">
-          <div className="h-7 shrink-0 border-b border-zinc-800 px-3 flex items-center text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+        <div className="w-48 shrink-0 border-r border-[#162B52] bg-[#050C1B] flex flex-col">
+          <div className="h-7 shrink-0 border-b border-[#162B52] px-3 flex items-center text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
             Tracks
           </div>
-          <div className="flex-1 overflow-y-auto divide-y divide-zinc-800/70">
+          <div className="flex-1 overflow-y-auto divide-y divide-[#162B52]/70">
             {project.timeline.tracks.map((track) => (
               <div
                 key={track.id}
-                className="h-12 px-2.5 flex items-center justify-between gap-1.5 bg-zinc-900/20"
+                className="h-12 px-2.5 flex items-center justify-between gap-1.5 bg-[#0A162E]/20"
               >
                 <div className="flex items-center gap-1.5 min-w-0">
                   <TrackIcon type={track.type} />
@@ -354,14 +354,14 @@ export const TimelinePanel: React.FC = () => {
         {/* Right Scrollable Ruler & Lanes */}
         <div
           ref={lanesScrollRef}
-          className="flex-1 overflow-auto relative bg-[#09090b]"
+          className="flex-1 overflow-auto relative bg-[#050C1B]"
           onClick={() => setSelectedClipId(null)}
         >
           <div style={{ width: timelineWidthPx }} className="relative min-h-full">
             {/* Time Ruler */}
             <div
               onMouseDown={handleRulerMouseDown}
-              className="sticky top-0 z-20 h-7 border-b border-zinc-800 bg-zinc-900/95 cursor-ew-resize relative"
+              className="sticky top-0 z-20 h-7 border-b border-[#162B52] bg-[#0A162E]/95 cursor-ew-resize relative"
             >
               {ticks.map((sec) => (
                 <div
@@ -375,11 +375,11 @@ export const TimelinePanel: React.FC = () => {
             </div>
 
             {/* Track Lanes */}
-            <div className="divide-y divide-zinc-800/60 relative">
+            <div className="divide-y divide-[#162B52]/70 relative">
               {project.timeline.tracks.map((track) => {
                 const trackClips = project.timeline.clips.filter((c) => c.trackId === track.id);
                 return (
-                  <div key={track.id} className="h-12 relative bg-zinc-950/60">
+                  <div key={track.id} className="h-12 relative bg-[#060F21]/80">
                     {trackClips.map((clip) => {
                       const isSelected = clip.id === selectedClipId;
                       const left = clip.startSec * zoomPxPerSec;
