@@ -19,7 +19,7 @@
     "@editflow/video-engine": "*",
     "@tanstack/react-query": "^5.66.0",
     "lucide-react": "^0.475.0",
-    "next": "^15.1.7",
+    "next": "^16.5.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "zustand": "^5.0.3"
