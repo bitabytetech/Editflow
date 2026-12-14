@@ -1,4 +1,4 @@
 {
   "framework": "nextjs",
-  "buildCommand": "cd ../.. && npm run build --workspace=@editflow/shared-types && npm run build --workspace=@editflow/timeline-engine && npm run build --workspace=@editflow/editor-core && npm run build --workspace=@editflow/video-engine && npm run build --workspace=@editflow/audio-engine && npm run build --workspace=@editflow/rendering-engine && npm run build --workspace=@editflow/ui && npm run build --workspace=@editflow/web"
+  "buildCommand": "cd ../.. && npm run build:web"
 }
